@@ -60,3 +60,7 @@ The `docs/img` folder includes screenshots for the main app flow:
 - `Tickets3.jpeg`: create ticket form.
 - `Tickets4.jpeg`: status and priority controls.
 - `Tickets5.jpeg`: updated ticket flow.
+- `tickets7.jpeg`: additional app flow evidence.
+- `tickets8.jpeg`: additional app flow evidence.
+- `tickets9.jpeg`: additional app flow evidence.
+- `tickets10.jpeg`: additional app flow evidence.

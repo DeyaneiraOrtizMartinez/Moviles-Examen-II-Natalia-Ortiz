@@ -43,6 +43,14 @@ Las capturas principales del flujo estan disponibles en `docs/img`:
 ![Create ticket](docs/img/Tickets3.jpeg)
 ![Feature flags](docs/img/Tickets4.jpeg)
 ![Priority update](docs/img/Tickets5.jpeg)
+![Ticket flow 7](docs/img/tickets7.jpeg)
+![Ticket flow 8](docs/img/tickets8.jpeg)
+![Ticket flow 9](docs/img/tickets9.jpeg)
+![Ticket flow 10](docs/img/tickets10.jpeg)
+
+## Video demo
+
+El enlace del video demo esta disponible en `video/README.md`.
 
 ## Ejecucion
 
