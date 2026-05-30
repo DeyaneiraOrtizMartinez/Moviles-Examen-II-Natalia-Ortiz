@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Panini Support Tickets API
+  version: 1.0.0
+  description: Contract prepared for a future backend for supplier, inventory and logistics support tickets.
+servers:
+  - url: https://api.panini-support.local
+paths:
+  /auth/login:
+    post:
+      summary: Simulated operator login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+  /tickets:
+    get:
+      summary: List support tickets ordered by priority
+      responses:
+        '200':
+          description: Ticket collection
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ticket'
+    post:
+      summary: Create a new support ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTicketRequest'
+      responses:
+        '201':
+          description: Created ticket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+  /tickets/{ticketId}/status:
+    patch:
+      summary: Update ticket status
+      parameters:
+        - $ref: '#/components/parameters/TicketId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStatusRequest'
+      responses:
+        '200':
+          description: Updated ticket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+  /tickets/{ticketId}/priority:
+    patch:
+      summary: Update ticket priority
+      parameters:
+        - $ref: '#/components/parameters/TicketId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePriorityRequest'
+      responses:
+        '200':
+          description: Updated ticket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+components:
+  parameters:
+    TicketId:
+      name: ticketId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: TCK-1001
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+    LoginResponse:
+      type: object
+      required: [token, userName, role]
+      properties:
+        token:
+          type: string
+        userName:
+          type: string
+        role:
+          type: string
+          example: support_operator
+    CreateTicketRequest:
+      type: object
+      required: [title, description, supplier, distributionCenter, category, priority, affectedSku]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        supplier:
+          type: string
+        distributionCenter:
+          type: string
+        category:
+          $ref: '#/components/schemas/TicketCategory'
+        priority:
+          $ref: '#/components/schemas/TicketPriority'
+        affectedSku:
+          type: string
+    UpdateStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/TicketStatus'
+    UpdatePriorityRequest:
+      type: object
+      required: [priority]
+      properties:
+        priority:
+          $ref: '#/components/schemas/TicketPriority'
+    Ticket:
+      allOf:
+        - $ref: '#/components/schemas/CreateTicketRequest'
+        - type: object
+          required: [id, status, createdAt, assignedTeam, estimatedImpact]
+          properties:
+            id:
+              type: string
+            status:
+              $ref: '#/components/schemas/TicketStatus'
+            createdAt:
+              type: string
+              format: date
+            assignedTeam:
+              type: string
+            estimatedImpact:
+              type: string
+    TicketCategory:
+      type: string
+      enum: [Inventory, Distribution, Supplier, LogisticsError, Support]
+    TicketPriority:
+      type: string
+      enum: [Critical, High, Medium, Low]
+    TicketStatus:
+      type: string
+      enum: [Open, InProgress, WaitingSupplier, Resolved]
